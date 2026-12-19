@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PassDesk - fest pass and door check-in</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">PD</div>
+    <div>
+      <h1>PassDesk</h1>
+      <p class="sub">Fest passes and door check-in</p>
+    </div>
+  </div>
+  <div class="status">
+    <span id="net" class="chip chip-on">Online</span>
+    <span id="queuechip" class="chip chip-queue">Queue 0</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="issue">1. Issue pass</button>
+  <button class="tab" data-tab="gate">2. Gate desk</button>
+  <button class="tab" data-tab="ledger">3. Ledger</button>
+</nav>
+
+<main>
+  <section id="tab-issue" class="panel">
+    <h2>Issue a pass</h2>
+    <form id="issue-form">
+      <label>Student name<input id="f-name" name="name" required placeholder="e.g. Ananya Rao" autocomplete="off" /></label>
+      <label>Roll number<input id="f-roll" name="roll" required placeholder="e.g. CS22B104" autocomplete="off" /></label>
+      <label>Workshop
+        <select id="f-workshop" name="workshop">
+          <option>Workshop 1 - Applied AI</option>
+          <option>Workshop 2 - Data Engineering</option>
+          <option>Workshop 3 - Product Design</option>
+          <option>Workshop 4 - Cloud Ops</option>
+        </select>
+      </label>
+      <button class="primary" type="submit" id="issue-btn">Issue pass</button>
+    </form>
+    <div id="issue-result" class="result hidden"></div>
+    <p class="note">Passes are issued at the desk with network. Each roll number can hold one pass.</p>
+  </section>
+
+  <section id="tab-gate" class="panel hidden">
+    <h2>Gate desk</h2>
+    <div class="gate-row">
+      <label class="grow">Pass code<input id="f-code" placeholder="PD-XXXXXX" autocomplete="off" /></label>
+      <label>Gate
+        <select id="f-gate"><option>Gate 1</option><option>Gate 2</option></select>
+      </label>
+      <button class="primary" id="checkin-btn">Check in</button>
+    </div>
+    <div id="gate-result" class="result hidden"></div>
+    <p class="note">Works offline: a check-in made without network is saved on this device and syncs when the connection returns. A second attempt with the same code is refused.</p>
+  </section>
+
+  <section id="tab-ledger" class="panel hidden">
+    <h2>Ledger <span id="ledger-count" class="muted"></span></h2>
+    <table>
+      <thead><tr><th>Time</th><th>Pass</th><th>Gate</th><th>Sync</th></tr></thead>
+      <tbody id="ledger-body"></tbody>
+    </table>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
